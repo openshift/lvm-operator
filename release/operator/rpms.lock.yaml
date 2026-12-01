@@ -256,13 +256,13 @@ arches:
     name: util-linux-core
     evr: 2.37.4-11.el9_2
     sourcerpm: util-linux-2.37.4-11.el9_2.src.rpm
-  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/aarch64/baseos/os/Packages/x/xfsprogs-5.14.2-2.el9_2.aarch64.rpm
+  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/aarch64/baseos/os/Packages/x/xfsprogs-5.14.2-2.el9_2.1.aarch64.rpm
     repoid: rhel-9-for-aarch64-baseos-e4s-rpms
-    size: 1092351
-    checksum: sha256:6b28efce74cb0af13481d621daacb272874a2cdb70eb496a6cd55ba61aaf89c3
+    size: 1088152
+    checksum: sha256:bd0d109ba7d7c19d93e9248d59e8a4c063cea9b871027bfe9121f0bf0162409f
     name: xfsprogs
-    evr: 5.14.2-2.el9_2
-    sourcerpm: xfsprogs-5.14.2-2.el9_2.src.rpm
+    evr: 5.14.2-2.el9_2.1
+    sourcerpm: xfsprogs-5.14.2-2.el9_2.1.src.rpm
   source:
   - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/aarch64/baseos/source/SRPMS/Packages/a/acl-2.4.0-0.el9_2.1.src.rpm
     repoid: rhel-9-for-aarch64-baseos-e4s-source-rpms
@@ -426,12 +426,12 @@ arches:
     checksum: sha256:fde543ae4bb974cacd727c086b997718abdeac13864f25a5ff61555891d9e7de
     name: util-linux
     evr: 2.37.4-11.el9_2
-  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/aarch64/baseos/source/SRPMS/Packages/x/xfsprogs-5.14.2-2.el9_2.src.rpm
+  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/aarch64/baseos/source/SRPMS/Packages/x/xfsprogs-5.14.2-2.el9_2.1.src.rpm
     repoid: rhel-9-for-aarch64-baseos-e4s-source-rpms
-    size: 1339640
-    checksum: sha256:bbab6e3cf16ecb280b91d8a48dea7a046177e6ac59147d462b83155390603cf6
+    size: 1338382
+    checksum: sha256:dcce5d5655b6f313d998b1b6819fc0a27b46632412ce72e4b746e3f218856e3a
     name: xfsprogs
-    evr: 5.14.2-2.el9_2
+    evr: 5.14.2-2.el9_2.1
   module_metadata: []
 - arch: ppc64le
   packages:
@@ -694,13 +694,13 @@ arches:
     name: util-linux-core
     evr: 2.37.4-11.el9_2
     sourcerpm: util-linux-2.37.4-11.el9_2.src.rpm
-  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/ppc64le/baseos/os/Packages/x/xfsprogs-5.14.2-2.el9_2.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/ppc64le/baseos/os/Packages/x/xfsprogs-5.14.2-2.el9_2.1.ppc64le.rpm
     repoid: rhel-9-for-ppc64le-baseos-e4s-rpms
-    size: 1161547
-    checksum: sha256:47f0c1d06d03e118b783c3052348f1f5f571016f6c8db7ba90ee171ee5cd8db9
+    size: 1157809
+    checksum: sha256:adaf06d53bc2b4b2a6c38286eb42d60098958e0c8dfc611dcd2e0055d6440be8
     name: xfsprogs
-    evr: 5.14.2-2.el9_2
-    sourcerpm: xfsprogs-5.14.2-2.el9_2.src.rpm
+    evr: 5.14.2-2.el9_2.1
+    sourcerpm: xfsprogs-5.14.2-2.el9_2.1.src.rpm
   source:
   - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/ppc64le/baseos/source/SRPMS/Packages/a/acl-2.4.0-0.el9_2.1.src.rpm
     repoid: rhel-9-for-ppc64le-baseos-e4s-source-rpms
@@ -870,12 +870,12 @@ arches:
     checksum: sha256:fde543ae4bb974cacd727c086b997718abdeac13864f25a5ff61555891d9e7de
     name: util-linux
     evr: 2.37.4-11.el9_2
-  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/ppc64le/baseos/source/SRPMS/Packages/x/xfsprogs-5.14.2-2.el9_2.src.rpm
+  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/ppc64le/baseos/source/SRPMS/Packages/x/xfsprogs-5.14.2-2.el9_2.1.src.rpm
     repoid: rhel-9-for-ppc64le-baseos-e4s-source-rpms
-    size: 1339640
-    checksum: sha256:bbab6e3cf16ecb280b91d8a48dea7a046177e6ac59147d462b83155390603cf6
+    size: 1338382
+    checksum: sha256:dcce5d5655b6f313d998b1b6819fc0a27b46632412ce72e4b746e3f218856e3a
     name: xfsprogs
-    evr: 5.14.2-2.el9_2
+    evr: 5.14.2-2.el9_2.1
   module_metadata: []
 - arch: s390x
   packages:
@@ -1131,13 +1131,13 @@ arches:
     name: util-linux-core
     evr: 2.37.4-11.el9_2
     sourcerpm: util-linux-2.37.4-11.el9_2.src.rpm
-  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/s390x/baseos/os/Packages/x/xfsprogs-5.14.2-2.el9_2.s390x.rpm
+  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/s390x/baseos/os/Packages/x/xfsprogs-5.14.2-2.el9_2.1.s390x.rpm
     repoid: rhel-9-for-s390x-baseos-e4s-rpms
-    size: 1053551
-    checksum: sha256:ae7d6b414138e02ca6f19f1a9554281224c25788d138d1baf21ff90be817b696
+    size: 1049441
+    checksum: sha256:ac73c0c65c6fb7ec1d64cf1c5714df6f163e3960a7877aa15f55595cf2355447
     name: xfsprogs
-    evr: 5.14.2-2.el9_2
-    sourcerpm: xfsprogs-5.14.2-2.el9_2.src.rpm
+    evr: 5.14.2-2.el9_2.1
+    sourcerpm: xfsprogs-5.14.2-2.el9_2.1.src.rpm
   source:
   - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/s390x/baseos/source/SRPMS/Packages/a/acl-2.4.0-0.el9_2.1.src.rpm
     repoid: rhel-9-for-s390x-baseos-e4s-source-rpms
@@ -1301,12 +1301,12 @@ arches:
     checksum: sha256:fde543ae4bb974cacd727c086b997718abdeac13864f25a5ff61555891d9e7de
     name: util-linux
     evr: 2.37.4-11.el9_2
-  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/s390x/baseos/source/SRPMS/Packages/x/xfsprogs-5.14.2-2.el9_2.src.rpm
+  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/s390x/baseos/source/SRPMS/Packages/x/xfsprogs-5.14.2-2.el9_2.1.src.rpm
     repoid: rhel-9-for-s390x-baseos-e4s-source-rpms
-    size: 1339640
-    checksum: sha256:bbab6e3cf16ecb280b91d8a48dea7a046177e6ac59147d462b83155390603cf6
+    size: 1338382
+    checksum: sha256:dcce5d5655b6f313d998b1b6819fc0a27b46632412ce72e4b746e3f218856e3a
     name: xfsprogs
-    evr: 5.14.2-2.el9_2
+    evr: 5.14.2-2.el9_2.1
   module_metadata: []
 - arch: x86_64
   packages:
@@ -1562,13 +1562,13 @@ arches:
     name: util-linux-core
     evr: 2.37.4-11.el9_2
     sourcerpm: util-linux-2.37.4-11.el9_2.src.rpm
-  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/x86_64/baseos/os/Packages/x/xfsprogs-5.14.2-2.el9_2.x86_64.rpm
+  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/x86_64/baseos/os/Packages/x/xfsprogs-5.14.2-2.el9_2.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-e4s-rpms
-    size: 1095033
-    checksum: sha256:095a0a25129851e3be1e4ef46cfcdf6fd375dc3dd8ee56364968593646a234d6
+    size: 1090978
+    checksum: sha256:8e4564b81555fcbd8efd92a325d351cf72a5cb6baea880623dfff56584b05550
     name: xfsprogs
-    evr: 5.14.2-2.el9_2
-    sourcerpm: xfsprogs-5.14.2-2.el9_2.src.rpm
+    evr: 5.14.2-2.el9_2.1
+    sourcerpm: xfsprogs-5.14.2-2.el9_2.1.src.rpm
   source:
   - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/x86_64/baseos/source/SRPMS/Packages/a/acl-2.4.0-0.el9_2.1.src.rpm
     repoid: rhel-9-for-x86_64-baseos-e4s-source-rpms
@@ -1732,10 +1732,10 @@ arches:
     checksum: sha256:fde543ae4bb974cacd727c086b997718abdeac13864f25a5ff61555891d9e7de
     name: util-linux
     evr: 2.37.4-11.el9_2
-  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/x86_64/baseos/source/SRPMS/Packages/x/xfsprogs-5.14.2-2.el9_2.src.rpm
+  - url: https://cdn.redhat.com/content/e4s/rhel9/9.2/x86_64/baseos/source/SRPMS/Packages/x/xfsprogs-5.14.2-2.el9_2.1.src.rpm
     repoid: rhel-9-for-x86_64-baseos-e4s-source-rpms
-    size: 1339640
-    checksum: sha256:bbab6e3cf16ecb280b91d8a48dea7a046177e6ac59147d462b83155390603cf6
+    size: 1338382
+    checksum: sha256:dcce5d5655b6f313d998b1b6819fc0a27b46632412ce72e4b746e3f218856e3a
     name: xfsprogs
-    evr: 5.14.2-2.el9_2
+    evr: 5.14.2-2.el9_2.1
   module_metadata: []
