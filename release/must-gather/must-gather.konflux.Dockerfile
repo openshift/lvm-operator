@@ -1,4 +1,4 @@
-FROM registry.redhat.io/rhel9-2-els/rhel-minimal:9.2-1795409956
+FROM registry.redhat.io/rhel9-2-els/rhel-minimal:9.2-1796145609
 
 ARG MAINTAINER
 ARG OPERATOR_VERSION
