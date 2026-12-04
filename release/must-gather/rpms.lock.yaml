@@ -4,13 +4,13 @@ lockfileVendor: redhat
 arches:
 - arch: aarch64
   packages:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/4.14/os/Packages/o/openshift-clients-4.14.0-202610221646.p2.g92da620.assembly.stream.el9.aarch64.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/aarch64/rhocp/4.14/os/Packages/o/openshift-clients-4.14.0-202611180226.p2.g92da620.assembly.stream.el9.aarch64.rpm
     repoid: rhocp-4.14-for-rhel-9-aarch64-rpms
-    size: 51574337
-    checksum: sha256:b11c07214e28a9d3e522062a63f8e0ae72c555ed64c3b17e8d4b5c78d8d5b0aa
+    size: 51574292
+    checksum: sha256:ff3500e106f8e743c9931330ff3f7f171853dd7a1fb7f9b7a341c8a830a0d69b
     name: openshift-clients
-    evr: 4.14.0-202610221646.p2.g92da620.assembly.stream.el9
-    sourcerpm: openshift-clients-4.14.0-202610221646.p2.g92da620.assembly.stream.el9.src.rpm
+    evr: 4.14.0-202611180226.p2.g92da620.assembly.stream.el9
+    sourcerpm: openshift-clients-4.14.0-202611180226.p2.g92da620.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/appstream/os/Packages/t/tcpdump-4.99.0-9.el9.aarch64.rpm
     repoid: rhel-9-for-aarch64-appstream-rpms
     size: 548341
@@ -541,13 +541,13 @@ arches:
   module_metadata: []
 - arch: ppc64le
   packages:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/4.14/os/Packages/o/openshift-clients-4.14.0-202610221646.p2.g92da620.assembly.stream.el9.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/ppc64le/rhocp/4.14/os/Packages/o/openshift-clients-4.14.0-202611180226.p2.g92da620.assembly.stream.el9.ppc64le.rpm
     repoid: rhocp-4.14-for-rhel-9-ppc64le-rpms
-    size: 48289022
-    checksum: sha256:0c54be804e08ca934e3b1388b496d2e535e52bfe6d1fddcf995332d0ecabedbc
+    size: 48301743
+    checksum: sha256:8b3967d6cb56025be5daa18b765c10cb978429c68dc5936b74ce146271f095fc
     name: openshift-clients
-    evr: 4.14.0-202610221646.p2.g92da620.assembly.stream.el9
-    sourcerpm: openshift-clients-4.14.0-202610221646.p2.g92da620.assembly.stream.el9.src.rpm
+    evr: 4.14.0-202611180226.p2.g92da620.assembly.stream.el9
+    sourcerpm: openshift-clients-4.14.0-202611180226.p2.g92da620.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/appstream/os/Packages/t/tcpdump-4.99.0-9.el9.ppc64le.rpm
     repoid: rhel-9-for-ppc64le-appstream-rpms
     size: 577736
@@ -1091,13 +1091,13 @@ arches:
   module_metadata: []
 - arch: s390x
   packages:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/4.14/os/Packages/o/openshift-clients-4.14.0-202610221646.p2.g92da620.assembly.stream.el9.s390x.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/s390x/rhocp/4.14/os/Packages/o/openshift-clients-4.14.0-202611180226.p2.g92da620.assembly.stream.el9.s390x.rpm
     repoid: rhocp-4.14-for-rhel-9-s390x-rpms
-    size: 51484675
-    checksum: sha256:5918fdba2ac0a24f527ac61247f60aba071932bab5892daad523d579d90fb7fb
+    size: 51491936
+    checksum: sha256:112f0fff67ac3162c77f5e62317e4231d71f99eb00f5b56f8f5d644e7ca9ff39
     name: openshift-clients
-    evr: 4.14.0-202610221646.p2.g92da620.assembly.stream.el9
-    sourcerpm: openshift-clients-4.14.0-202610221646.p2.g92da620.assembly.stream.el9.src.rpm
+    evr: 4.14.0-202611180226.p2.g92da620.assembly.stream.el9
+    sourcerpm: openshift-clients-4.14.0-202611180226.p2.g92da620.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/appstream/os/Packages/t/tcpdump-4.99.0-9.el9.s390x.rpm
     repoid: rhel-9-for-s390x-appstream-rpms
     size: 527514
@@ -1628,13 +1628,13 @@ arches:
   module_metadata: []
 - arch: x86_64
   packages:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/4.14/os/Packages/o/openshift-clients-4.14.0-202610221646.p2.g92da620.assembly.stream.el9.x86_64.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel9/x86_64/rhocp/4.14/os/Packages/o/openshift-clients-4.14.0-202611180226.p2.g92da620.assembly.stream.el9.x86_64.rpm
     repoid: rhocp-4.14-for-rhel-9-x86_64-rpms
-    size: 52377343
-    checksum: sha256:c1923bfc1a1f8ccc8fafddb0b09e6aebbb24f29a10fc77ee97ce83edb5595781
+    size: 52377268
+    checksum: sha256:fd3fbdb6a28d9bfca5039e4b8151611436a93c00b8570dba67f7338ebff7b885
     name: openshift-clients
-    evr: 4.14.0-202610221646.p2.g92da620.assembly.stream.el9
-    sourcerpm: openshift-clients-4.14.0-202610221646.p2.g92da620.assembly.stream.el9.src.rpm
+    evr: 4.14.0-202611180226.p2.g92da620.assembly.stream.el9
+    sourcerpm: openshift-clients-4.14.0-202611180226.p2.g92da620.assembly.stream.el9.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/appstream/os/Packages/t/tcpdump-4.99.0-9.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-appstream-rpms
     size: 559754
