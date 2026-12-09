@@ -1,7 +1,7 @@
 FROM registry.redhat.io/openshift4/ose-operator-sdk-rhel9:v4.18 as operator-sdk
 FROM brew.registry.redhat.io/rh-osbs/openshift-golang-builder:rhel_9_1.25 as builder
 
-ARG IMG=registry.redhat.io/lvms4/lvms-rhel9-operator@sha256:71c44e3bf74bb500b09b9d088e4d9bfb57279ba4662d44a9e808b07ebfeffed9
+ARG IMG=registry.redhat.io/lvms4/lvms-rhel9-operator@sha256:52c4f36f93c6b5931e916b82554ad0701c22bb9512fbbd34518deffbe7dbc2cf
 
 ARG LVM_MUST_GATHER=registry.redhat.io/lvms4/lvms-must-gather-rhel9@sha256:320ed85b0f1d0a39e3a5c026f5f454367362e0a91b43a1c2f72e3e6d81588a59
 
