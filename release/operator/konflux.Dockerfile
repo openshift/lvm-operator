@@ -20,7 +20,7 @@ ENV GOEXPERIMENT=strictfipsruntime
 
 RUN go build -tags strictfipsruntime -mod=readonly -ldflags "-s -w" -a -o lvms cmd/main.go
 
-FROM --platform=$TARGETPLATFORM registry.redhat.io/rhel9-6-els/rhel-minimal:9.6-1796158855@sha256:f96ba6a1a2e92ae6e4ece8685cbbcc3e4e475a26421c7891a0445080038690a2
+FROM --platform=$TARGETPLATFORM registry.redhat.io/rhel9-6-els/rhel-minimal:9.6-1796633158@sha256:105dd98a7a043928b89e129e7fb2e7584bac5a0f46029110775506da4a068d5e
 
 ARG MAINTAINER
 ARG OPERATOR_VERSION
