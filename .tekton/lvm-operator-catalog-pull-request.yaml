@@ -11,6 +11,8 @@ metadata:
       (".tekton/lvm-operator-catalog-pull-request.yaml".pathChanged() ||
       ".tekton/lvm-operator-catalog-push.yaml".pathChanged() ||
       ".tekton/images-mirror-set.yaml".pathChanged() ||
+      "release/hack/prepare-catalog.sh".pathChanged() ||
+      "release/hack/render-catalog.sh".pathChanged() ||
       "release/catalog/**".pathChanged())
   creationTimestamp: null
   labels:
@@ -35,8 +37,6 @@ spec:
     value:
     - CATALOG_VERSION=v4.23
   - name: hermetic
-    value: "true"
-  - name: skip-additional-tags
     value: "true"
   - name: build-platforms
     value:
