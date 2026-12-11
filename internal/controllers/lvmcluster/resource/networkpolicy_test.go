@@ -24,8 +24,11 @@ import (
 	"github.com/openshift/lvm-operator/v4/internal/controllers/constants"
 	"github.com/openshift/lvm-operator/v4/internal/controllers/labels"
 	networkingv1 "k8s.io/api/networking/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	klabels "k8s.io/apimachinery/pkg/labels"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/types"
+	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/controller-runtime/pkg/log"
 )
@@ -76,10 +79,31 @@ func TestNetworkPolicy_EnsureCreated(t *testing.T) {
 	}
 }
 
-func TestNetworkPolicy_DefaultDenySpec(t *testing.T) {
+func TestNetworkPolicy_NarrowsLegacyDefaultDenyInPlace(t *testing.T) {
 	r := newFakeNetworkPolicyReconciler(t)
 	ctx := log.IntoContext(context.Background(), testr.New(t))
 	cluster := testCluster()
+
+	// The previous release selected every pod by leaving PodSelector empty.
+	legacy := &networkingv1.NetworkPolicy{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "lvms-default-deny",
+			Namespace: cluster.Namespace,
+			UID:       "legacy-policy",
+		},
+		Spec: networkingv1.NetworkPolicySpec{
+			PolicyTypes: []networkingv1.PolicyType{
+				networkingv1.PolicyTypeIngress,
+				networkingv1.PolicyTypeEgress,
+			},
+		},
+	}
+	if err := ctrl.SetControllerReference(cluster, legacy, r.Scheme()); err != nil {
+		t.Fatalf("setting legacy policy owner: %v", err)
+	}
+	if err := r.Create(ctx, legacy); err != nil {
+		t.Fatalf("creating legacy default-deny policy: %v", err)
+	}
 
 	np := networkPolicyManager{}
 	if err := np.EnsureCreated(r, ctx, cluster); err != nil {
@@ -87,13 +111,47 @@ func TestNetworkPolicy_DefaultDenySpec(t *testing.T) {
 	}
 
 	got := &networkingv1.NetworkPolicy{}
-	if err := r.Get(ctx, types.NamespacedName{Name: "lvms-default-deny", Namespace: "default"}, got); err != nil {
+	if err := r.Get(ctx, types.NamespacedName{Name: legacy.Name, Namespace: legacy.Namespace}, got); err != nil {
 		t.Fatalf("failed to get default-deny NP: %v", err)
 	}
 
-	// podSelector should be empty (all pods)
-	if len(got.Spec.PodSelector.MatchLabels) != 0 {
-		t.Errorf("expected empty podSelector, got %v", got.Spec.PodSelector.MatchLabels)
+	if got.UID != legacy.UID {
+		t.Fatalf("expected the existing default-deny policy to be updated in place, got UID %q", got.UID)
+	}
+	selector, err := metav1.LabelSelectorAsSelector(&got.Spec.PodSelector)
+	if err != nil {
+		t.Fatalf("invalid default-deny selector: %v", err)
+	}
+	for _, tc := range []struct {
+		name string
+		pod  klabels.Set
+		want bool
+	}{
+		{
+			name: "operator",
+			pod: klabels.Set{
+				"app.kubernetes.io/name":    "lvms-operator",
+				"app.kubernetes.io/part-of": "lvms-provisioner",
+			},
+			want: true,
+		},
+		{
+			name: "VG manager",
+			pod: klabels.Set{
+				"app.kubernetes.io/name":    "vg-manager",
+				"app.kubernetes.io/part-of": "lvms-provisioner",
+			},
+			want: true,
+		},
+		{
+			name: "unrelated workload",
+			pod:  klabels.Set{"app.kubernetes.io/part-of": "odf"},
+		},
+		{name: "unlabeled pod"},
+	} {
+		if matches := selector.Matches(tc.pod); matches != tc.want {
+			t.Errorf("default-deny selects %s = %t, want %t", tc.name, matches, tc.want)
+		}
 	}
 
 	// policyTypes should be both Ingress and Egress
