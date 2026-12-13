@@ -4,13 +4,13 @@ lockfileVendor: redhat
 arches:
 - arch: aarch64
   packages:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel8/aarch64/rhocp/4.13/os/Packages/o/openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.aarch64.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel8/aarch64/rhocp/4.13/os/Packages/o/openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.aarch64.rpm
     repoid: rhocp-4.13-for-rhel-8-aarch64-rpms
-    size: 49961916
-    checksum: sha256:ec61e68709ea37fb0c189bfc75fe6d2ae4c5c05efb0c1ed1be71a384a617ffe6
+    size: 49961972
+    checksum: sha256:578a1c6b19c9e0c1ca15121d223fcf2a6739ef0729c870c8decd30a62c7942e3
     name: openshift-clients
-    evr: 4.13.0-202610300406.p2.g300670f.assembly.stream.el8
-    sourcerpm: openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.src.rpm
+    evr: 4.13.0-202611180234.p2.g300670f.assembly.stream.el8
+    sourcerpm: openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel8/8/aarch64/appstream/os/Packages/t/tcpdump-4.9.3-5.el8.aarch64.rpm
     repoid: rhel-8-for-aarch64-appstream-rpms
     size: 447524
@@ -271,12 +271,12 @@ arches:
     evr: 2.32.1-50.el8_10
     sourcerpm: util-linux-2.32.1-50.el8_10.src.rpm
   source:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel8/aarch64/rhocp/4.13/source/SRPMS/Packages/o/openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel8/aarch64/rhocp/4.13/source/SRPMS/Packages/o/openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.src.rpm
     repoid: rhocp-4.13-for-rhel-8-aarch64-source-rpms
-    size: 15021262
-    checksum: sha256:5a546968f663eedc6bd5ca22a8b62c7e1deb1ad5d6f6500a816895ee99533ce0
+    size: 15018380
+    checksum: sha256:7fcfa69ce1203c8925efb9ebb48ff6cc01a698d64ed9b7fed48b53b53b093673
     name: openshift-clients
-    evr: 4.13.0-202610300406.p2.g300670f.assembly.stream.el8
+    evr: 4.13.0-202611180234.p2.g300670f.assembly.stream.el8
   - url: https://cdn.redhat.com/content/dist/rhel8/8/aarch64/appstream/source/SRPMS/Packages/t/tcpdump-4.9.3-5.el8.src.rpm
     repoid: rhel-8-for-aarch64-appstream-source-rpms
     size: 2034142
@@ -466,13 +466,13 @@ arches:
   module_metadata: []
 - arch: ppc64le
   packages:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel8/ppc64le/rhocp/4.13/os/Packages/o/openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel8/ppc64le/rhocp/4.13/os/Packages/o/openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.ppc64le.rpm
     repoid: rhocp-4.13-for-rhel-8-ppc64le-rpms
-    size: 47283092
-    checksum: sha256:044f06310ad7b27257882e0a5b1b538dce7c1c4b4962d5b6d15f010e92cfce44
+    size: 47283104
+    checksum: sha256:9af9269e5839cf19da25e67a3d7efe1df0c8c6ecbb123aed551f03ddc47a8f4d
     name: openshift-clients
-    evr: 4.13.0-202610300406.p2.g300670f.assembly.stream.el8
-    sourcerpm: openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.src.rpm
+    evr: 4.13.0-202611180234.p2.g300670f.assembly.stream.el8
+    sourcerpm: openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel8/8/ppc64le/appstream/os/Packages/t/tcpdump-4.9.3-5.el8.ppc64le.rpm
     repoid: rhel-8-for-ppc64le-appstream-rpms
     size: 480708
@@ -740,12 +740,12 @@ arches:
     evr: 2.32.1-50.el8_10
     sourcerpm: util-linux-2.32.1-50.el8_10.src.rpm
   source:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel8/ppc64le/rhocp/4.13/source/SRPMS/Packages/o/openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel8/ppc64le/rhocp/4.13/source/SRPMS/Packages/o/openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.src.rpm
     repoid: rhocp-4.13-for-rhel-8-ppc64le-source-rpms
-    size: 15021262
-    checksum: sha256:5a546968f663eedc6bd5ca22a8b62c7e1deb1ad5d6f6500a816895ee99533ce0
+    size: 15018380
+    checksum: sha256:7fcfa69ce1203c8925efb9ebb48ff6cc01a698d64ed9b7fed48b53b53b093673
     name: openshift-clients
-    evr: 4.13.0-202610300406.p2.g300670f.assembly.stream.el8
+    evr: 4.13.0-202611180234.p2.g300670f.assembly.stream.el8
   - url: https://cdn.redhat.com/content/dist/rhel8/8/ppc64le/appstream/source/SRPMS/Packages/t/tcpdump-4.9.3-5.el8.src.rpm
     repoid: rhel-8-for-ppc64le-appstream-source-rpms
     size: 2034142
@@ -941,13 +941,13 @@ arches:
   module_metadata: []
 - arch: s390x
   packages:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel8/s390x/rhocp/4.13/os/Packages/o/openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.s390x.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel8/s390x/rhocp/4.13/os/Packages/o/openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.s390x.rpm
     repoid: rhocp-4.13-for-rhel-8-s390x-rpms
-    size: 50367888
-    checksum: sha256:9a5df4039bd952388988b7c3d2c662d2b16967693af85880b21898d7d10f7249
+    size: 50367932
+    checksum: sha256:0b0c3833182d0cae12e0eabf6572d9027ada4af4446a6019150fdf02fb4cfc51
     name: openshift-clients
-    evr: 4.13.0-202610300406.p2.g300670f.assembly.stream.el8
-    sourcerpm: openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.src.rpm
+    evr: 4.13.0-202611180234.p2.g300670f.assembly.stream.el8
+    sourcerpm: openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel8/8/s390x/appstream/os/Packages/t/tcpdump-4.9.3-5.el8.s390x.rpm
     repoid: rhel-8-for-s390x-appstream-rpms
     size: 431000
@@ -1208,12 +1208,12 @@ arches:
     evr: 2.32.1-50.el8_10
     sourcerpm: util-linux-2.32.1-50.el8_10.src.rpm
   source:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel8/s390x/rhocp/4.13/source/SRPMS/Packages/o/openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel8/s390x/rhocp/4.13/source/SRPMS/Packages/o/openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.src.rpm
     repoid: rhocp-4.13-for-rhel-8-s390x-source-rpms
-    size: 15021262
-    checksum: sha256:5a546968f663eedc6bd5ca22a8b62c7e1deb1ad5d6f6500a816895ee99533ce0
+    size: 15018380
+    checksum: sha256:7fcfa69ce1203c8925efb9ebb48ff6cc01a698d64ed9b7fed48b53b53b093673
     name: openshift-clients
-    evr: 4.13.0-202610300406.p2.g300670f.assembly.stream.el8
+    evr: 4.13.0-202611180234.p2.g300670f.assembly.stream.el8
   - url: https://cdn.redhat.com/content/dist/rhel8/8/s390x/appstream/source/SRPMS/Packages/t/tcpdump-4.9.3-5.el8.src.rpm
     repoid: rhel-8-for-s390x-appstream-source-rpms
     size: 2034142
@@ -1403,13 +1403,13 @@ arches:
   module_metadata: []
 - arch: x86_64
   packages:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel8/x86_64/rhocp/4.13/os/Packages/o/openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.x86_64.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel8/x86_64/rhocp/4.13/os/Packages/o/openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.x86_64.rpm
     repoid: rhocp-4.13-for-rhel-8-x86_64-rpms
-    size: 51829480
-    checksum: sha256:78147cde1a5ad0036337b8406eb1c1a7f9e17ac5af66585885d738d4ba09d179
+    size: 51829496
+    checksum: sha256:6f11475858330da78f7d1c60c4c2817290f33d8a06972c3df094d3d983f9066a
     name: openshift-clients
-    evr: 4.13.0-202610300406.p2.g300670f.assembly.stream.el8
-    sourcerpm: openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.src.rpm
+    evr: 4.13.0-202611180234.p2.g300670f.assembly.stream.el8
+    sourcerpm: openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel8/8/x86_64/appstream/os/Packages/t/tcpdump-4.9.3-5.el8.x86_64.rpm
     repoid: rhel-8-for-x86_64-appstream-rpms
     size: 463920
@@ -1670,12 +1670,12 @@ arches:
     evr: 2.32.1-50.el8_10
     sourcerpm: util-linux-2.32.1-50.el8_10.src.rpm
   source:
-  - url: https://cdn.redhat.com/content/dist/layered/rhel8/x86_64/rhocp/4.13/source/SRPMS/Packages/o/openshift-clients-4.13.0-202610300406.p2.g300670f.assembly.stream.el8.src.rpm
+  - url: https://cdn.redhat.com/content/dist/layered/rhel8/x86_64/rhocp/4.13/source/SRPMS/Packages/o/openshift-clients-4.13.0-202611180234.p2.g300670f.assembly.stream.el8.src.rpm
     repoid: rhocp-4.13-for-rhel-8-x86_64-source-rpms
-    size: 15021262
-    checksum: sha256:5a546968f663eedc6bd5ca22a8b62c7e1deb1ad5d6f6500a816895ee99533ce0
+    size: 15018380
+    checksum: sha256:7fcfa69ce1203c8925efb9ebb48ff6cc01a698d64ed9b7fed48b53b53b093673
     name: openshift-clients
-    evr: 4.13.0-202610300406.p2.g300670f.assembly.stream.el8
+    evr: 4.13.0-202611180234.p2.g300670f.assembly.stream.el8
   - url: https://cdn.redhat.com/content/dist/rhel8/8/x86_64/appstream/source/SRPMS/Packages/t/tcpdump-4.9.3-5.el8.src.rpm
     repoid: rhel-8-for-x86_64-appstream-source-rpms
     size: 2034142
