@@ -25,13 +25,13 @@ arches:
     name: cracklib-dicts
     evr: 2.9.6-28.el9
     sourcerpm: cracklib-2.9.6-28.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/d/dbus-1.12.20-10.el9.aarch64.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/d/dbus-1.12.20-10.el9_9.1.aarch64.rpm
     repoid: rhel-9-for-aarch64-baseos-rpms
-    size: 10209
-    checksum: sha256:0907ce36d57147a3e2910bd43ad86d89d1b14137ec4060d5c03c90fdf7143e0d
+    size: 10393
+    checksum: sha256:5d4f0ca26313448cbc7ea678c4d332b947ac1bc73650ae522feb843694f965bc
     name: dbus
-    evr: 1:1.12.20-10.el9
-    sourcerpm: dbus-1.12.20-10.el9.src.rpm
+    evr: 1:1.12.20-10.el9_9.1
+    sourcerpm: dbus-1.12.20-10.el9_9.1.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/d/dbus-broker-28-10.el9_9.aarch64.rpm
     repoid: rhel-9-for-aarch64-baseos-rpms
     size: 174836
@@ -39,13 +39,13 @@ arches:
     name: dbus-broker
     evr: 28-10.el9_9
     sourcerpm: dbus-broker-28-10.el9_9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/d/dbus-common-1.12.20-10.el9.noarch.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/d/dbus-common-1.12.20-10.el9_9.1.noarch.rpm
     repoid: rhel-9-for-aarch64-baseos-rpms
-    size: 20733
-    checksum: sha256:c6199e3eeb6b47fe19451386e9e79fdc86aa482e85171aa10eac5e4b4dfcffda
+    size: 20935
+    checksum: sha256:fecf9b9706f4083b98545a0419d2d7b10b8bddf3df64f9a652a5781cf353b0f8
     name: dbus-common
-    evr: 1:1.12.20-10.el9
-    sourcerpm: dbus-1.12.20-10.el9.src.rpm
+    evr: 1:1.12.20-10.el9_9.1
+    sourcerpm: dbus-1.12.20-10.el9_9.1.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/d/device-mapper-1.02.207-6.el9.aarch64.rpm
     repoid: rhel-9-for-aarch64-baseos-rpms
     size: 148325
@@ -297,12 +297,12 @@ arches:
     checksum: sha256:4708420bdde578448be8c06a6b608635743682f6370d7d45d7cae46842529fa0
     name: cracklib
     evr: 2.9.6-28.el9
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9_9.1.src.rpm
     repoid: rhel-9-for-aarch64-baseos-source-rpms
-    size: 2150610
-    checksum: sha256:d88039380a8ddb931ee40f6e4465e77265c6b6ad9c9bd2a6d5cee23778a24313
+    size: 2153827
+    checksum: sha256:777f8dd415f81703f8ddcea307ade7a013e7207d40f300747110adf2afa3a038
     name: dbus
-    evr: 1:1.12.20-10.el9
+    evr: 1:1.12.20-10.el9_9.1
   - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/source/SRPMS/Packages/d/dbus-broker-28-10.el9_9.src.rpm
     repoid: rhel-9-for-aarch64-baseos-source-rpms
     size: 259162
@@ -453,13 +453,13 @@ arches:
     name: cracklib-dicts
     evr: 2.9.6-28.el9
     sourcerpm: cracklib-2.9.6-28.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/d/dbus-1.12.20-10.el9.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/d/dbus-1.12.20-10.el9_9.1.ppc64le.rpm
     repoid: rhel-9-for-ppc64le-baseos-rpms
-    size: 10237
-    checksum: sha256:41407f472ade6dd511878d4def857a550ac20d8d0b9d2d7128cc4f82dbc2f0b3
+    size: 10421
+    checksum: sha256:e5b27cb9f2fd4d7237703e70b206eab815d78a6bf906e26a07a34dfddd857aef
     name: dbus
-    evr: 1:1.12.20-10.el9
-    sourcerpm: dbus-1.12.20-10.el9.src.rpm
+    evr: 1:1.12.20-10.el9_9.1
+    sourcerpm: dbus-1.12.20-10.el9_9.1.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/d/dbus-broker-28-10.el9_9.ppc64le.rpm
     repoid: rhel-9-for-ppc64le-baseos-rpms
     size: 193275
@@ -467,13 +467,13 @@ arches:
     name: dbus-broker
     evr: 28-10.el9_9
     sourcerpm: dbus-broker-28-10.el9_9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/d/dbus-common-1.12.20-10.el9.noarch.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/d/dbus-common-1.12.20-10.el9_9.1.noarch.rpm
     repoid: rhel-9-for-ppc64le-baseos-rpms
-    size: 20733
-    checksum: sha256:c6199e3eeb6b47fe19451386e9e79fdc86aa482e85171aa10eac5e4b4dfcffda
+    size: 20935
+    checksum: sha256:fecf9b9706f4083b98545a0419d2d7b10b8bddf3df64f9a652a5781cf353b0f8
     name: dbus-common
-    evr: 1:1.12.20-10.el9
-    sourcerpm: dbus-1.12.20-10.el9.src.rpm
+    evr: 1:1.12.20-10.el9_9.1
+    sourcerpm: dbus-1.12.20-10.el9_9.1.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/d/device-mapper-1.02.207-6.el9.ppc64le.rpm
     repoid: rhel-9-for-ppc64le-baseos-rpms
     size: 152733
@@ -732,12 +732,12 @@ arches:
     checksum: sha256:4708420bdde578448be8c06a6b608635743682f6370d7d45d7cae46842529fa0
     name: cracklib
     evr: 2.9.6-28.el9
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9_9.1.src.rpm
     repoid: rhel-9-for-ppc64le-baseos-source-rpms
-    size: 2150610
-    checksum: sha256:d88039380a8ddb931ee40f6e4465e77265c6b6ad9c9bd2a6d5cee23778a24313
+    size: 2153827
+    checksum: sha256:777f8dd415f81703f8ddcea307ade7a013e7207d40f300747110adf2afa3a038
     name: dbus
-    evr: 1:1.12.20-10.el9
+    evr: 1:1.12.20-10.el9_9.1
   - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/source/SRPMS/Packages/d/dbus-broker-28-10.el9_9.src.rpm
     repoid: rhel-9-for-ppc64le-baseos-source-rpms
     size: 259162
@@ -894,13 +894,13 @@ arches:
     name: cracklib-dicts
     evr: 2.9.6-28.el9
     sourcerpm: cracklib-2.9.6-28.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/d/dbus-1.12.20-10.el9.s390x.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/d/dbus-1.12.20-10.el9_9.1.s390x.rpm
     repoid: rhel-9-for-s390x-baseos-rpms
-    size: 10229
-    checksum: sha256:2eef8fee30444822a4e50f7441541a0705b2297da39001f72f4d21a57ec50fa0
+    size: 10413
+    checksum: sha256:5f90447e6cce037aa5cb6b5220e5408f4c141b9f771b6bbccee0b665421ad00d
     name: dbus
-    evr: 1:1.12.20-10.el9
-    sourcerpm: dbus-1.12.20-10.el9.src.rpm
+    evr: 1:1.12.20-10.el9_9.1
+    sourcerpm: dbus-1.12.20-10.el9_9.1.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/d/dbus-broker-28-10.el9_9.s390x.rpm
     repoid: rhel-9-for-s390x-baseos-rpms
     size: 170737
@@ -908,13 +908,13 @@ arches:
     name: dbus-broker
     evr: 28-10.el9_9
     sourcerpm: dbus-broker-28-10.el9_9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/d/dbus-common-1.12.20-10.el9.noarch.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/d/dbus-common-1.12.20-10.el9_9.1.noarch.rpm
     repoid: rhel-9-for-s390x-baseos-rpms
-    size: 20733
-    checksum: sha256:c6199e3eeb6b47fe19451386e9e79fdc86aa482e85171aa10eac5e4b4dfcffda
+    size: 20935
+    checksum: sha256:fecf9b9706f4083b98545a0419d2d7b10b8bddf3df64f9a652a5781cf353b0f8
     name: dbus-common
-    evr: 1:1.12.20-10.el9
-    sourcerpm: dbus-1.12.20-10.el9.src.rpm
+    evr: 1:1.12.20-10.el9_9.1
+    sourcerpm: dbus-1.12.20-10.el9_9.1.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/d/device-mapper-1.02.207-6.el9.s390x.rpm
     repoid: rhel-9-for-s390x-baseos-rpms
     size: 147322
@@ -1166,12 +1166,12 @@ arches:
     checksum: sha256:4708420bdde578448be8c06a6b608635743682f6370d7d45d7cae46842529fa0
     name: cracklib
     evr: 2.9.6-28.el9
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9_9.1.src.rpm
     repoid: rhel-9-for-s390x-baseos-source-rpms
-    size: 2150610
-    checksum: sha256:d88039380a8ddb931ee40f6e4465e77265c6b6ad9c9bd2a6d5cee23778a24313
+    size: 2153827
+    checksum: sha256:777f8dd415f81703f8ddcea307ade7a013e7207d40f300747110adf2afa3a038
     name: dbus
-    evr: 1:1.12.20-10.el9
+    evr: 1:1.12.20-10.el9_9.1
   - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/source/SRPMS/Packages/d/dbus-broker-28-10.el9_9.src.rpm
     repoid: rhel-9-for-s390x-baseos-source-rpms
     size: 259162
@@ -1322,13 +1322,13 @@ arches:
     name: cracklib-dicts
     evr: 2.9.6-28.el9
     sourcerpm: cracklib-2.9.6-28.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/d/dbus-1.12.20-10.el9.x86_64.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/d/dbus-1.12.20-10.el9_9.1.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-rpms
-    size: 10257
-    checksum: sha256:584fa34628711bf582f75150da84435293db892f7a5d979606958a6b58bfec70
+    size: 10441
+    checksum: sha256:c560bd8e7f650f28c70d9871a71fa3f5713c89130f8f2d6c5ec41442681e97f0
     name: dbus
-    evr: 1:1.12.20-10.el9
-    sourcerpm: dbus-1.12.20-10.el9.src.rpm
+    evr: 1:1.12.20-10.el9_9.1
+    sourcerpm: dbus-1.12.20-10.el9_9.1.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/d/dbus-broker-28-10.el9_9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-rpms
     size: 180990
@@ -1336,13 +1336,13 @@ arches:
     name: dbus-broker
     evr: 28-10.el9_9
     sourcerpm: dbus-broker-28-10.el9_9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/d/dbus-common-1.12.20-10.el9.noarch.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/d/dbus-common-1.12.20-10.el9_9.1.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-rpms
-    size: 20733
-    checksum: sha256:c6199e3eeb6b47fe19451386e9e79fdc86aa482e85171aa10eac5e4b4dfcffda
+    size: 20935
+    checksum: sha256:fecf9b9706f4083b98545a0419d2d7b10b8bddf3df64f9a652a5781cf353b0f8
     name: dbus-common
-    evr: 1:1.12.20-10.el9
-    sourcerpm: dbus-1.12.20-10.el9.src.rpm
+    evr: 1:1.12.20-10.el9_9.1
+    sourcerpm: dbus-1.12.20-10.el9_9.1.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/d/device-mapper-1.02.207-6.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-rpms
     size: 150237
@@ -1594,12 +1594,12 @@ arches:
     checksum: sha256:4708420bdde578448be8c06a6b608635743682f6370d7d45d7cae46842529fa0
     name: cracklib
     evr: 2.9.6-28.el9
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9_9.1.src.rpm
     repoid: rhel-9-for-x86_64-baseos-source-rpms
-    size: 2150610
-    checksum: sha256:d88039380a8ddb931ee40f6e4465e77265c6b6ad9c9bd2a6d5cee23778a24313
+    size: 2153827
+    checksum: sha256:777f8dd415f81703f8ddcea307ade7a013e7207d40f300747110adf2afa3a038
     name: dbus
-    evr: 1:1.12.20-10.el9
+    evr: 1:1.12.20-10.el9_9.1
   - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/source/SRPMS/Packages/d/dbus-broker-28-10.el9_9.src.rpm
     repoid: rhel-9-for-x86_64-baseos-source-rpms
     size: 259162
