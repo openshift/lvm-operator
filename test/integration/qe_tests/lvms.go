@@ -6505,7 +6505,7 @@ spec:
 		logf("RAID5 disk-failure survival and repair test passed\n")
 	})
 
-	g.It("Author:mmakwana-High-[LVMS] [NetworkPolicy] Verify network policy blocks test pods in the LVMS namespace [Disruptive]", g.Label("SNO", "MNO", "Serial"), func() {
+	g.It("Author:mmakwana-High-[LVMS] [NetworkPolicy] Isolate LVMS pods without blocking other pods in the same namespace [Disruptive]", g.Label("SNO", "MNO", "Serial"), func() {
 		// OCPSTRAT-1969 (Network Policies for LVMS operator), Epic: OCPEDGE-1743
 
 		mountPath := "/mnt/storage"
@@ -6652,7 +6652,7 @@ spec:
 		o.Expect(err).NotTo(o.HaveOccurred())
 		defer deleteSpecifiedResource("pod", targetPodName, testNamespace)
 
-		g.By("#. Create a PVC and unlabeled test pod in the LVMS namespace (only lvms-default-deny selects it)")
+		g.By("#. Create a PVC and an unlabeled test pod in the LVMS namespace")
 		err = createPVCWithOC(pvcConfig{
 			name:             isolationPVCName,
 			namespace:        lvmsNamespace,
@@ -6675,54 +6675,59 @@ spec:
 		waitForPodRunning(targetPodName, testNamespace)
 		waitForPodRunning(isolationPodName, lvmsNamespace)
 
-		g.By("#. Get the target pod IP address")
-		var targetPodIP string
-		o.Eventually(func() string {
+		startHTTPServer := func(name, namespace string) string {
+			var ip string
+			o.Eventually(func() bool {
+				ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+				defer cancel()
+				cmd := exec.CommandContext(ctx, "oc", "get", "pod", name, "-n", namespace, "-o=jsonpath={.status.podIP}")
+				output, err := cmd.CombinedOutput()
+				ip = strings.TrimSpace(string(output))
+				return err == nil && net.ParseIP(ip) != nil
+			}, PodReadyTimeout, 5*time.Second).Should(o.BeTrue(), "pod %s in %s must have an IP", name, namespace)
+
 			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 			defer cancel()
-			cmd := exec.CommandContext(ctx, "oc", "get", "pod", targetPodName, "-n", testNamespace, "-o=jsonpath={.status.podIP}")
+			cmd := exec.CommandContext(ctx, "oc", "exec", name, "-n", namespace, "-c", "test-container", "--",
+				"/bin/sh", "-c", "nohup python3 -m http.server 8080 --bind \"$1\" >/tmp/httpserver.log 2>&1 </dev/null &", "sh", ip)
 			output, err := cmd.CombinedOutput()
-			if err != nil {
-				return ""
+			o.Expect(err).NotTo(o.HaveOccurred(), "failed to start HTTP server in pod %s: %s", name, output)
+			return "http://" + net.JoinHostPort(ip, "8080")
+		}
+		g.By("#. Start HTTP servers in both pods")
+		targetPodURL := startHTTPServer(targetPodName, testNamespace)
+		isolationPodURL := startHTTPServer(isolationPodName, lvmsNamespace)
+
+		connections := []struct {
+			pod, namespace, url string
+		}{
+			{isolationPodName, lvmsNamespace, apiServerURL},
+			{isolationPodName, lvmsNamespace, targetPodURL},
+			{targetPodName, testNamespace, isolationPodURL},
+		}
+		g.By("#. Verify ingress and egress work for the unlabeled pod in the LVMS namespace")
+		for _, conn := range connections {
+			o.Eventually(func() (bool, error) {
+				return canReach(conn.pod, conn.namespace, "test-container", conn.url)
+			}, PodReadyTimeout, 5*time.Second).Should(o.BeTrue(), "%s must reach %s before labeling", conn.pod, conn.url)
+		}
+
+		g.By("#. Label the pod so it matches the LVMS deny policy but neither allow policy")
+		labelCtx, labelCancel := context.WithTimeout(context.Background(), 30*time.Second)
+		labelCmd := exec.CommandContext(labelCtx, "oc", "label", "pod", isolationPodName, "-n", lvmsNamespace,
+			"app.kubernetes.io/part-of=lvms-provisioner")
+		labelOutput, err := labelCmd.CombinedOutput()
+		labelCancel()
+		o.Expect(err).NotTo(o.HaveOccurred(), "failed to label isolation pod: %s", labelOutput)
+
+		g.By("#. Verify both directions are blocked for the labeled pod")
+		for _, conn := range connections {
+			probe := func() (bool, error) {
+				return canReach(conn.pod, conn.namespace, "test-container", conn.url)
 			}
-			ip := strings.TrimSpace(string(output))
-			if net.ParseIP(ip) == nil {
-				// Reject command error output or anything that is not a valid IP address.
-				return ""
-			}
-			targetPodIP = ip
-			return targetPodIP
-		}, PodReadyTimeout, 5*time.Second).ShouldNot(o.BeEmpty())
-		targetPodURL := "http://" + net.JoinHostPort(targetPodIP, "8080")
-
-		g.By("#. Start an HTTP server inside the target pod and verify it is serving")
-		startCtx, startCancel := context.WithTimeout(context.Background(), 30*time.Second)
-		defer startCancel()
-		startCmd := exec.CommandContext(startCtx, "oc", "exec", targetPodName, "-n", testNamespace, "-c", "test-container", "--",
-			"/bin/sh", "-c", "nohup python3 -m http.server 8080 >/tmp/httpserver.log 2>&1 & sleep 5; curl -s -o /dev/null -m 5 http://localhost:8080; echo CONTROL_EXIT:$?")
-		startOutput, err := startCmd.CombinedOutput()
-		o.Expect(err).NotTo(o.HaveOccurred(), "Failed to start HTTP server in target pod: %s", string(startOutput))
-		o.Expect(string(startOutput)).To(o.ContainSubstring("CONTROL_EXIT:0"),
-			"HTTP server in target pod %s is not serving on port 8080, isolation probes would pass vacuously: %s",
-			targetPodName, string(startOutput))
-
-		g.By("#. Positive control: verify the target pod (outside LVMS namespace) can reach the API server")
-		reachable, probeErr := canReach(targetPodName, testNamespace, "test-container", apiServerURL)
-		o.Expect(probeErr).NotTo(o.HaveOccurred(), "positive control probe must execute successfully")
-		o.Expect(reachable).To(o.BeTrue(),
-			"target pod in %s must reach the API server — proves the probe mechanism works before testing isolation", testNamespace)
-
-		g.By("#. Verify the isolation pod inside the LVMS NameSpace cannot reach the OpenShift API server")
-		o.Consistently(func() (bool, error) {
-			return canReach(isolationPodName, lvmsNamespace, "test-container", apiServerURL)
-		}, 30*time.Second, 10*time.Second).Should(o.BeFalse(),
-			"Isolation pod in the LVMS namespace must not reach the API server: lvms-default-deny blocks all egress for unlabeled pods")
-
-		g.By("#. Verify the isolation pod in LVMS NameSpace cannot reach pods in the test namespace")
-		o.Consistently(func() (bool, error) {
-			return canReach(isolationPodName, lvmsNamespace, "test-container", targetPodURL)
-		}, 30*time.Second, 10*time.Second).Should(o.BeFalse(),
-			"Isolation pod in the LVMS namespace must not reach pod %s in namespace %s: lvms-default-deny blocks all egress for unlabeled pods", targetPodName, testNamespace)
+			o.Eventually(probe, PodReadyTimeout, 5*time.Second).Should(o.BeFalse(), "%s must not reach %s after labeling", conn.pod, conn.url)
+			o.Consistently(probe, 30*time.Second, 5*time.Second).Should(o.BeFalse(), "%s must remain blocked from %s", conn.pod, conn.url)
+		}
 
 		g.By("#. Delete Pod and PVC resources")
 		deleteSpecifiedResource("pod", isolationPodName, lvmsNamespace)
