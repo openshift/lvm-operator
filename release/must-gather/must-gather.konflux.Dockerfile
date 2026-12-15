@@ -1,4 +1,4 @@
-FROM registry.redhat.io/openshift4/ose-must-gather-rhel9:v4.20@sha256:7e94327a1b1407bb2d7c59b11e859721fd624899a5a2ab039754c0f973799433
+FROM registry.redhat.io/openshift4/ose-must-gather-rhel9:v4.20@sha256:197f31e3816494fad9473eb948f01fed8484406348c05d69577af09a38c307ba
 
 ARG MAINTAINER
 ARG OPERATOR_VERSION
