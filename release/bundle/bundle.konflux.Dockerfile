@@ -7,7 +7,7 @@ FROM brew.registry.redhat.io/rh-osbs/openshift-golang-builder:rhel_8_1.20 as bui
 # The original digests were taken from that bundle's
 # ClusterServiceVersion .spec.relatedImages, which records registry.redhat.io
 # digests. Mintmaker/Renovate keeps them current once the component is onboarded.
-ARG IMG=registry.redhat.io/lvms4/lvms-rhel8-operator@sha256:5c9d3304de6015558303241dfd189b82f167223fe2d0dbd82aee8fcc1c16e07c
+ARG IMG=registry.redhat.io/lvms4/lvms-rhel8-operator@sha256:5391e1eb969d20a9e0f5a9a29ed08bffffa271a0a30d87ef43f271d33cf04290
 
 ARG LVM_MUST_GATHER=registry.redhat.io/lvms4/lvms-must-gather-rhel8@sha256:94bd02a563fa4d514ca338e06d80e34d144929a1a93b57c75530185f54095c23
 
