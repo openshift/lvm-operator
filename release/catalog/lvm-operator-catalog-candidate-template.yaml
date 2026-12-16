@@ -5,4 +5,4 @@ GenerateMajorChannels: false
 GenerateMinorChannels: true
 Stable:
   Bundles:
-    - Image: registry.stage.redhat.io/lvms4/lvms-operator-bundle@sha256:db3c0694d1e5a85086505fe970ed952ab0129c281643d3d3546dcaaa00e1c1df # v4.18.7
+    - Image: registry.stage.redhat.io/lvms4/lvms-operator-bundle@sha256:c4a10a3862f8fbd2a2793dded65cb24c3917fe8de0094db8cf879a4ed68fc558 # v4.18.7
