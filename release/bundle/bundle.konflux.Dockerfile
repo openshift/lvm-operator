@@ -3,7 +3,7 @@ FROM brew.registry.redhat.io/rh-osbs/openshift-golang-builder:rhel_8_1.21 as bui
 
 ARG IMG=registry.redhat.io/lvms4/lvms-rhel8-operator@sha256:8b019f87d64cacaf4901631a6f2d684e0f67ea5cf49aec78266fc25e41c82a7c
 
-ARG LVM_MUST_GATHER=registry.redhat.io/lvms4/lvms-must-gather-rhel8@sha256:0188e38b1e151b3361249f490c04afabc4816b84d5a330a6be83f920d9878737
+ARG LVM_MUST_GATHER=registry.redhat.io/lvms4/lvms-must-gather-rhel8@sha256:5913f00c86fe4d22f8f73febe16cf78980ff4745fcf17c7979a2819520689b44
 
 ARG TOPOLVM_CSI_IMAGE=registry.redhat.io/lvms4/topolvm-rhel8@sha256:1b9a230d28c59de18d0f83ee29bbf0a374efec2a33042cacbb918344dbd0809a
 
