@@ -5,4 +5,4 @@ GenerateMajorChannels: false
 GenerateMinorChannels: true
 Stable:
   Bundles:
-    - Image: quay.io/redhat-user-workloads/logical-volume-manag-tenant/lvm-operator-bundle@sha256:ebfcc1f6937ba82cb6b8433cc153d3e33d077470031cbf07536a48b89176fb98 # v4.20.4
+    - Image: quay.io/redhat-user-workloads/logical-volume-manag-tenant/lvm-operator-bundle@sha256:4ba7eb3aba93bb17ec61471d4775ec3578838ed7c98397244aeb860d8e6a1ff8 # v4.20.4
