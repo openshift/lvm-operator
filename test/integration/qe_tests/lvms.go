@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"net"
 	"os/exec"
 	"strconv"
 	"strings"
@@ -16,6 +17,7 @@ import (
 	storagev1 "k8s.io/api/storage/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/klog/v2"
 )
 
@@ -79,6 +81,112 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 
 	g.AfterEach(func() {
 		deleteSpecifiedResource("namespace", testNamespace, "")
+	})
+
+	g.It("[LVMS] [NetworkPolicy] Isolate LVMS pods without blocking other pods in the same namespace", g.Label("SNO", "MNO", "Serial"), func(ctx g.SpecContext) {
+		const containerName = "test-container"
+		podName := testNamespace + "-netpol"
+		startHTTPServer := func(namespace string) string {
+			pods := tc.Clientset.CoreV1().Pods(namespace)
+			g.DeferCleanup(deleteSpecifiedResource, "pod", podName, namespace)
+			runAsNonRoot, allowPrivilegeEscalation := true, false
+			_, err := pods.Create(ctx, &corev1.Pod{
+				ObjectMeta: metav1.ObjectMeta{Name: podName},
+				Spec: corev1.PodSpec{
+					SecurityContext: &corev1.PodSecurityContext{
+						RunAsNonRoot:   &runAsNonRoot,
+						SeccompProfile: &corev1.SeccompProfile{Type: corev1.SeccompProfileTypeRuntimeDefault},
+					},
+					Containers: []corev1.Container{{
+						Name:    containerName,
+						Image:   "registry.redhat.io/rhel8/support-tools:latest",
+						Command: []string{"python3", "-m", "http.server", "8080", "--bind", "$(POD_IP)", "--directory", "/tmp"},
+						Env: []corev1.EnvVar{{
+							Name: "POD_IP",
+							ValueFrom: &corev1.EnvVarSource{
+								FieldRef: &corev1.ObjectFieldSelector{FieldPath: "status.podIP"},
+							},
+						}},
+						SecurityContext: &corev1.SecurityContext{
+							AllowPrivilegeEscalation: &allowPrivilegeEscalation,
+							Capabilities:             &corev1.Capabilities{Drop: []corev1.Capability{"ALL"}},
+						},
+					}},
+				},
+			}, metav1.CreateOptions{})
+			o.Expect(err).NotTo(o.HaveOccurred(), "create probe pod in %s", namespace)
+
+			var ip string
+			o.Eventually(func() error {
+				pod, err := pods.Get(ctx, podName, metav1.GetOptions{})
+				if err != nil {
+					return err
+				}
+				if pod.Status.Phase != corev1.PodRunning || net.ParseIP(pod.Status.PodIP) == nil {
+					return fmt.Errorf("pod %s/%s is %s with IP %q", namespace, podName, pod.Status.Phase, pod.Status.PodIP)
+				}
+				ip = pod.Status.PodIP
+				return nil
+			}, PodReadyTimeout, 5*time.Second).Should(o.Succeed())
+			return "http://" + net.JoinHostPort(ip, "8080")
+		}
+
+		probe := func(namespace, url string) (bool, error) {
+			probeCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+			defer cancel()
+			cmd := exec.CommandContext(probeCtx, "oc", "exec", podName, "-n", namespace, "-c", containerName, "--",
+				"/bin/sh", "-c", `curl --noproxy '*' -ks -o /dev/null -m 5 "$1"; echo "CURL_EXIT:$?"`, "sh", url)
+			output, err := cmd.CombinedOutput()
+			if err != nil {
+				return false, fmt.Errorf("probe %s -> %s: %w: %s", namespace, url, err, output)
+			}
+			switch status := strings.TrimSpace(string(output)); status {
+			case "CURL_EXIT:0":
+				return true, nil
+			case "CURL_EXIT:7", "CURL_EXIT:28":
+				return false, nil
+			default:
+				return false, fmt.Errorf("unexpected probe result for %s -> %s: %s", namespace, url, status)
+			}
+		}
+
+		g.By("Wait for the deployed LVMCluster's default-deny policy")
+		o.Eventually(func() error {
+			_, err := tc.Clientset.NetworkingV1().NetworkPolicies(lvmsNamespace).Get(ctx, "lvms-default-deny", metav1.GetOptions{})
+			return err
+		}, LVMClusterReadyTimeout, 5*time.Second).Should(o.Succeed())
+
+		g.By("Start HTTP servers in the LVMS and test namespaces")
+		lvmsPodURL := startHTTPServer(lvmsNamespace)
+		testPodURL := startHTTPServer(testNamespace)
+		api, err := tc.Clientset.CoreV1().Services("default").Get(ctx, "kubernetes", metav1.GetOptions{})
+		o.Expect(err).NotTo(o.HaveOccurred())
+		o.Expect(net.ParseIP(api.Spec.ClusterIP)).NotTo(o.BeNil())
+		apiURL := "https://" + net.JoinHostPort(api.Spec.ClusterIP, "443")
+
+		connections := []struct{ from, url string }{
+			{lvmsNamespace, apiURL},
+			{lvmsNamespace, testPodURL},
+			{testNamespace, lvmsPodURL},
+		}
+		g.By("Verify the unlabeled pod in the LVMS namespace can send and receive traffic")
+		for _, conn := range connections {
+			o.Eventually(func() (bool, error) {
+				return probe(conn.from, conn.url)
+			}, PodReadyTimeout, 5*time.Second).Should(o.BeTrue(), "%s must reach %s before labeling", conn.from, conn.url)
+		}
+
+		g.By("Label the pod so it matches default-deny but neither allow policy")
+		_, err = tc.Clientset.CoreV1().Pods(lvmsNamespace).Patch(ctx, podName, types.MergePatchType,
+			[]byte(`{"metadata":{"labels":{"app.kubernetes.io/part-of":"lvms-provisioner"}}}`), metav1.PatchOptions{})
+		o.Expect(err).NotTo(o.HaveOccurred())
+
+		g.By("Verify the labeled pod cannot send or receive traffic")
+		for _, conn := range connections {
+			reachable := func() (bool, error) { return probe(conn.from, conn.url) }
+			o.Eventually(reachable, PodReadyTimeout, 5*time.Second).Should(o.BeFalse(), "%s must not reach %s after labeling", conn.from, conn.url)
+			o.Consistently(reachable, 30*time.Second, 5*time.Second).Should(o.BeFalse(), "%s must remain blocked from %s", conn.from, conn.url)
+		}
 	})
 
 	g.It("Author:rdeore-LEVEL0-Critical-61585-[OTP][LVMS] [Filesystem] [Clone] a pvc with the same capacity should be successful", g.Label("SNO", "MNO"), func() {
