@@ -5,6 +5,7 @@ import (
 	"context"
 	"embed"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math/rand"
 	"os"
@@ -19,6 +20,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/client-go/kubernetes/scheme"
 	"k8s.io/client-go/tools/remotecommand"
 )
@@ -962,6 +964,132 @@ func removeLVMVolumeGroupNodeStatusFinalizers(namespace string) error {
 		}
 	}
 	return nil
+}
+
+const lvmClusterCleanupGracePeriod = 3 * time.Minute
+
+// deleteLVMClusterSafely gives the operator time to tear down the on-disk VGs
+// before falling back to finalizer removal in test cleanup.
+func deleteLVMClusterSafely(name, namespace string) {
+	o.Expect(cleanupLVMCluster(name, namespace)).To(o.Succeed())
+}
+
+func cleanupLVMCluster(name, namespace string) error {
+	resource := "lvmcluster/" + name
+	requestCtx, cancelRequest := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancelRequest()
+	original, err := readCleanupResource(requestCtx, namespace, resource)
+	if err != nil || original == nil {
+		return err
+	}
+	if _, err := runCleanupOC(requestCtx, "delete", "-n", namespace, "--ignore-not-found", "--wait=false", resource); err != nil {
+		return err
+	}
+	cancelRequest()
+
+	graceCtx, cancelGrace := context.WithTimeout(context.Background(), lvmClusterCleanupGracePeriod)
+	err = waitForCleanupDeletion(graceCtx, namespace, resource)
+	cancelGrace()
+	if !errors.Is(err, context.DeadlineExceeded) {
+		return err
+	}
+
+	return forceCleanupLVMCluster(namespace, resource, original.UID)
+}
+
+func forceCleanupLVMCluster(namespace, resource string, originalUID types.UID) error {
+	forceCtx, cancelForce := context.WithTimeout(context.Background(), ResourceDeleteTimeout)
+	defer cancelForce()
+	cluster, err := readCleanupResource(forceCtx, namespace, resource)
+	if err != nil || cluster == nil {
+		return err
+	}
+	if cluster.UID != originalUID || cluster.DeletionTimestamp.IsZero() {
+		return fmt.Errorf("refusing to strip finalizers from %s: original object is not terminating: %w", resource, context.DeadlineExceeded)
+	}
+
+	logf("%s still terminating after %s; stripping finalizers as fallback", resource, lvmClusterCleanupGracePeriod)
+	output, err := runCleanupOC(forceCtx, "get", "lvmvolumegroup,lvmvolumegroupnodestatus", "-n", namespace, "-o", "json")
+	if err != nil {
+		return err
+	}
+	var related metav1.PartialObjectMetadataList
+	if err := json.Unmarshal(output, &related); err != nil {
+		return fmt.Errorf("reading resources owned by %s: %w", resource, err)
+	}
+
+	resources := []string{resource}
+	for i := range related.Items {
+		item := &related.Items[i]
+		owner := metav1.GetControllerOfNoCopy(item)
+		if owner == nil || owner.UID != cluster.UID {
+			continue
+		}
+		ref := strings.ToLower(item.Kind) + "/" + item.Name
+		if err := clearCleanupFinalizers(forceCtx, namespace, ref, item); err != nil {
+			return err
+		}
+		resources = append(resources, ref)
+	}
+	if err := clearCleanupFinalizers(forceCtx, namespace, resource, cluster); err != nil {
+		return err
+	}
+
+	return waitForCleanupDeletion(forceCtx, namespace, resources...)
+}
+
+func readCleanupResource(ctx context.Context, namespace, resource string) (*metav1.PartialObjectMetadata, error) {
+	output, err := runCleanupOC(ctx, "get", "-n", namespace, "--ignore-not-found", "-o", "json", resource)
+	if err != nil || len(output) == 0 {
+		return nil, err
+	}
+	var obj metav1.PartialObjectMetadata
+	if err := json.Unmarshal(output, &obj); err != nil {
+		return nil, fmt.Errorf("reading %s: %w", resource, err)
+	}
+	return &obj, nil
+}
+
+func clearCleanupFinalizers(ctx context.Context, namespace, resource string, obj *metav1.PartialObjectMetadata) error {
+	if len(obj.Finalizers) == 0 {
+		return nil
+	}
+	// The test may reuse the name. Never patch a replacement object.
+	patch := fmt.Sprintf(`[{"op":"test","path":"/metadata/uid","value":%q},{"op":"add","path":"/metadata/finalizers","value":[]}]`, obj.UID)
+	if _, err := runCleanupOC(ctx, "patch", "-n", namespace, "--type=json", "-p", patch, resource); err != nil {
+		current, checkErr := readCleanupResource(ctx, namespace, resource)
+		if checkErr == nil && (current == nil || current.UID != obj.UID) {
+			return nil
+		}
+		return errors.Join(err, checkErr)
+	}
+	return nil
+}
+
+func waitForCleanupDeletion(ctx context.Context, namespace string, resources ...string) error {
+	// Both phases have a Go deadline. Give the CLI slightly longer than the
+	// remaining budget so an early CLI error is distinct from a Go timeout.
+	deadline, _ := ctx.Deadline()
+	cliTimeout := max(0, time.Until(deadline).Round(time.Second)) + time.Second
+	args := append([]string{"wait", "-n", namespace, "--for=delete", "--timeout=" + cliTimeout.String()}, resources...)
+	_, err := runCleanupOC(ctx, args...)
+	return err
+}
+
+func runCleanupOC(ctx context.Context, args ...string) ([]byte, error) {
+	cmd := exec.CommandContext(ctx, "oc", args...)
+	// Bound output draining if a child process inherits an output pipe.
+	cmd.WaitDelay = time.Second
+	output, err := cmd.Output()
+	if err != nil {
+		commandErr := errors.Join(ctx.Err(), err)
+		var exitErr *exec.ExitError
+		if errors.As(err, &exitErr) && len(exitErr.Stderr) != 0 {
+			return nil, fmt.Errorf("%s: %w: %s", cmd, commandErr, strings.TrimSpace(string(exitErr.Stderr)))
+		}
+		return nil, fmt.Errorf("%s: %w", cmd, commandErr)
+	}
+	return output, nil
 }
 
 func getLVMClusterName(namespace string) (string, error) {
