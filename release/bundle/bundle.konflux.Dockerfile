@@ -3,7 +3,7 @@ FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.26-rhel9@sha2
 
 ARG IMG=registry.redhat.io/lvms4/lvms-rhel9-operator@sha256:d9499011ccdf8142a0f227e1b544f29c77ab2fe8d62d85c619dbd14ea3862da6
 
-ARG LVM_MUST_GATHER=registry.redhat.io/lvms4/lvms-must-gather-rhel9@sha256:3ca4db731f546f6672f83eddd0061f9cc3687cfea393ac48abadba8308559490
+ARG LVM_MUST_GATHER=registry.redhat.io/lvms4/lvms-must-gather-rhel9@sha256:426bbf0fc9b157b8f9835b90cbb7dde6b15fd6e0a5d92cece2f2d3871f08eeed
 
 ARG OPERATOR_VERSION
 
