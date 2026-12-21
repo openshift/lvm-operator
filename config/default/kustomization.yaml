@@ -52,4 +52,4 @@ resources:
 images:
 - name: rbac-proxy
   newName: registry.redhat.io/openshift4/ose-kube-rbac-proxy
-  digest: sha256:b213a75ad54cdc237124426c2543582fcfb8f030c9018bc8ea3f7c1471f6519b
+  digest: sha256:98be37c9677e217e630bf70e8cecc1baa186ac7f84370783b24f868a51ed1ab7
