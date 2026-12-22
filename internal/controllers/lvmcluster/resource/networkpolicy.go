@@ -128,7 +128,11 @@ func defaultDenyPolicy(namespace string) networkingv1.NetworkPolicy {
 			Namespace: namespace,
 		},
 		Spec: networkingv1.NetworkPolicySpec{
-			PodSelector: metav1.LabelSelector{},
+			PodSelector: metav1.LabelSelector{
+				MatchLabels: map[string]string{
+					constants.AppKubernetesPartOfLabel: constants.PartOfLabelVal,
+				},
+			},
 			PolicyTypes: []networkingv1.PolicyType{
 				networkingv1.PolicyTypeIngress,
 				networkingv1.PolicyTypeEgress,
