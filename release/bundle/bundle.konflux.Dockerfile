@@ -9,7 +9,7 @@ FROM brew.registry.redhat.io/rh-osbs/openshift-golang-builder:rhel_8_1.20 as bui
 # digests. Mintmaker/Renovate keeps them current once the component is onboarded.
 ARG IMG=registry.redhat.io/lvms4/lvms-rhel8-operator@sha256:5391e1eb969d20a9e0f5a9a29ed08bffffa271a0a30d87ef43f271d33cf04290
 
-ARG LVM_MUST_GATHER=registry.redhat.io/lvms4/lvms-must-gather-rhel8@sha256:117e2d2e0eb82631730f56384a0e969302cfd01811bfb7ad9b6209970ec42377
+ARG LVM_MUST_GATHER=registry.redhat.io/lvms4/lvms-must-gather-rhel8@sha256:9c364ac9c0bb3eb82c4d1873699e802b7fc093993f7a754a45b46a2406bab7b9
 
 ARG TOPOLVM_CSI_IMAGE=registry.redhat.io/lvms4/topolvm-rhel8@sha256:c1892f0ac03c122e20dfc546294aae67b05adf386d768d82c2df7e1a9176d5bc
 
