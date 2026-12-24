@@ -179,27 +179,27 @@ arches:
     name: pam
     evr: 1.5.1-29.el9
     sourcerpm: pam-1.5.1-29.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/s/systemd-252-79.el9_9.1.aarch64.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/s/systemd-252-79.el9_9.4.aarch64.rpm
     repoid: rhel-9-for-aarch64-baseos-rpms
-    size: 4147496
-    checksum: sha256:a7dc6e637c8454b0f2ad1184c1ff8c521e7f2f79dfa92fcd881a7c39eba2c577
+    size: 4149891
+    checksum: sha256:4bc305f1ee1f153c5905147c9572b26830d1c98a6613498ab9e2ece67dc33760
     name: systemd
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/s/systemd-pam-252-79.el9_9.1.aarch64.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/s/systemd-pam-252-79.el9_9.4.aarch64.rpm
     repoid: rhel-9-for-aarch64-baseos-rpms
-    size: 248855
-    checksum: sha256:72f0c60a89b659a2d674fcc6d82026fa7d2c913cfc26b03a52065bd0e77e6220
+    size: 249691
+    checksum: sha256:09ae57cc4cb9f7d97a91e4273e6ac203b60dd9923d9ef697e30269cdf21b1e8b
     name: systemd-pam
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.1.noarch.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.4.noarch.rpm
     repoid: rhel-9-for-aarch64-baseos-rpms
-    size: 41813
-    checksum: sha256:07f7baa81b0ba437650f222813b0e8f316914d1b06440fa83b819a8c7e4bef6d
+    size: 42620
+    checksum: sha256:482d0c0694644aff72d0066fd8b195128306189cc1873cedef855b74d2c21d44
     name: systemd-rpm-macros
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/os/Packages/u/userspace-rcu-0.12.1-6.el9.aarch64.rpm
     repoid: rhel-9-for-aarch64-baseos-rpms
     size: 117032
@@ -343,12 +343,12 @@ arches:
     checksum: sha256:c63c0cf1ee618af84714683b0a212a5f3cd3127a95c0f8b697ebaea7a68cb447
     name: pam
     evr: 1.5.1-29.el9
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.1.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
     repoid: rhel-9-for-aarch64-baseos-source-rpms
-    size: 45069139
-    checksum: sha256:769a78a55d84d5c044904039375ff8936319ce6b4fede9e54d29f4920fe6c33b
+    size: 45084339
+    checksum: sha256:c28e09282986fdaaa63aeea33bf9ba21c57ed09c0361a7a048dac4085d074263
     name: systemd
-    evr: 252-79.el9_9.1
+    evr: 252-79.el9_9.4
   - url: https://cdn.redhat.com/content/dist/rhel9/9/aarch64/baseos/source/SRPMS/Packages/u/userspace-rcu-0.12.1-6.el9.src.rpm
     repoid: rhel-9-for-aarch64-baseos-source-rpms
     size: 542890
@@ -552,27 +552,27 @@ arches:
     name: pam
     evr: 1.5.1-29.el9
     sourcerpm: pam-1.5.1-29.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/s/systemd-252-79.el9_9.1.ppc64le.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/s/systemd-252-79.el9_9.4.ppc64le.rpm
     repoid: rhel-9-for-ppc64le-baseos-rpms
-    size: 4430504
-    checksum: sha256:0ca2b01dde3e6e49b20f5f2fbfbc222e28744c9d0f3c64c81306f05be066afee
+    size: 4432658
+    checksum: sha256:1d013ea9be40777df893077b514985e0d023e676d6f8d6157cc0268fc3d57a64
     name: systemd
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/s/systemd-pam-252-79.el9_9.1.ppc64le.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/s/systemd-pam-252-79.el9_9.4.ppc64le.rpm
     repoid: rhel-9-for-ppc64le-baseos-rpms
-    size: 277093
-    checksum: sha256:b746c18efd1c08f01ded4bcb6fc044f9d18647ba9a29e7046b7f4419e19c50ac
+    size: 277798
+    checksum: sha256:8c1b1bf594c6fa013b99f10f62725b21be8182b4aef7fcc055fe9dc83343e82f
     name: systemd-pam
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.1.noarch.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.4.noarch.rpm
     repoid: rhel-9-for-ppc64le-baseos-rpms
-    size: 41813
-    checksum: sha256:07f7baa81b0ba437650f222813b0e8f316914d1b06440fa83b819a8c7e4bef6d
+    size: 42620
+    checksum: sha256:482d0c0694644aff72d0066fd8b195128306189cc1873cedef855b74d2c21d44
     name: systemd-rpm-macros
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/os/Packages/u/userspace-rcu-0.12.1-6.el9.ppc64le.rpm
     repoid: rhel-9-for-ppc64le-baseos-rpms
     size: 119500
@@ -722,12 +722,12 @@ arches:
     checksum: sha256:c63c0cf1ee618af84714683b0a212a5f3cd3127a95c0f8b697ebaea7a68cb447
     name: pam
     evr: 1.5.1-29.el9
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.1.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
     repoid: rhel-9-for-ppc64le-baseos-source-rpms
-    size: 45069139
-    checksum: sha256:769a78a55d84d5c044904039375ff8936319ce6b4fede9e54d29f4920fe6c33b
+    size: 45084339
+    checksum: sha256:c28e09282986fdaaa63aeea33bf9ba21c57ed09c0361a7a048dac4085d074263
     name: systemd
-    evr: 252-79.el9_9.1
+    evr: 252-79.el9_9.4
   - url: https://cdn.redhat.com/content/dist/rhel9/9/ppc64le/baseos/source/SRPMS/Packages/u/userspace-rcu-0.12.1-6.el9.src.rpm
     repoid: rhel-9-for-ppc64le-baseos-source-rpms
     size: 542890
@@ -924,27 +924,27 @@ arches:
     name: pam
     evr: 1.5.1-29.el9
     sourcerpm: pam-1.5.1-29.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/s/systemd-252-79.el9_9.1.s390x.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/s/systemd-252-79.el9_9.4.s390x.rpm
     repoid: rhel-9-for-s390x-baseos-rpms
-    size: 4162569
-    checksum: sha256:0cac9a040623c4e92a818255b08d728b087fe30a9265b7ccb39f002b9f0336d3
+    size: 4162872
+    checksum: sha256:eda3c7a644bd4cf6c9555c6ce43dddcd93a7ca08172e1938841026d57e89fcbb
     name: systemd
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/s/systemd-pam-252-79.el9_9.1.s390x.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/s/systemd-pam-252-79.el9_9.4.s390x.rpm
     repoid: rhel-9-for-s390x-baseos-rpms
-    size: 248516
-    checksum: sha256:5ad830f19b14e288e0687f761cc455870de453178190e3ac470a5c1ecc4ef6de
+    size: 249441
+    checksum: sha256:46f151f5da50dfce73994041650d629d16f27625eb825c0f2de4563dd3ab98e9
     name: systemd-pam
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.1.noarch.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.4.noarch.rpm
     repoid: rhel-9-for-s390x-baseos-rpms
-    size: 41813
-    checksum: sha256:07f7baa81b0ba437650f222813b0e8f316914d1b06440fa83b819a8c7e4bef6d
+    size: 42620
+    checksum: sha256:482d0c0694644aff72d0066fd8b195128306189cc1873cedef855b74d2c21d44
     name: systemd-rpm-macros
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/os/Packages/u/userspace-rcu-0.12.1-6.el9.s390x.rpm
     repoid: rhel-9-for-s390x-baseos-rpms
     size: 117481
@@ -1088,12 +1088,12 @@ arches:
     checksum: sha256:c63c0cf1ee618af84714683b0a212a5f3cd3127a95c0f8b697ebaea7a68cb447
     name: pam
     evr: 1.5.1-29.el9
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.1.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
     repoid: rhel-9-for-s390x-baseos-source-rpms
-    size: 45069139
-    checksum: sha256:769a78a55d84d5c044904039375ff8936319ce6b4fede9e54d29f4920fe6c33b
+    size: 45084339
+    checksum: sha256:c28e09282986fdaaa63aeea33bf9ba21c57ed09c0361a7a048dac4085d074263
     name: systemd
-    evr: 252-79.el9_9.1
+    evr: 252-79.el9_9.4
   - url: https://cdn.redhat.com/content/dist/rhel9/9/s390x/baseos/source/SRPMS/Packages/u/userspace-rcu-0.12.1-6.el9.src.rpm
     repoid: rhel-9-for-s390x-baseos-source-rpms
     size: 542890
@@ -1290,27 +1290,27 @@ arches:
     name: pam
     evr: 1.5.1-29.el9
     sourcerpm: pam-1.5.1-29.el9.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/s/systemd-252-79.el9_9.1.x86_64.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/s/systemd-252-79.el9_9.4.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-rpms
-    size: 4396903
-    checksum: sha256:38f36d12bf8ff4a0b75d503913742efc4630dff2ef96dc09e29dd89d4fd557b3
+    size: 4399890
+    checksum: sha256:3d8518a380b1819c138afa1e2df2b133ac03945871646fcbfdb2f2dbd6b9e306
     name: systemd
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/s/systemd-pam-252-79.el9_9.1.x86_64.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/s/systemd-pam-252-79.el9_9.4.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-rpms
-    size: 259347
-    checksum: sha256:3a7ae96e4a9445b824a104f0ba7c8f74e681774b110f698964c8351c24d27977
+    size: 259881
+    checksum: sha256:a98b1b58f0e3050266223f89298ac80115775ac801890ef196fa63c7ca788ae4
     name: systemd-pam
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.1.noarch.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.4.noarch.rpm
     repoid: rhel-9-for-x86_64-baseos-rpms
-    size: 41813
-    checksum: sha256:07f7baa81b0ba437650f222813b0e8f316914d1b06440fa83b819a8c7e4bef6d
+    size: 42620
+    checksum: sha256:482d0c0694644aff72d0066fd8b195128306189cc1873cedef855b74d2c21d44
     name: systemd-rpm-macros
-    evr: 252-79.el9_9.1
-    sourcerpm: systemd-252-79.el9_9.1.src.rpm
+    evr: 252-79.el9_9.4
+    sourcerpm: systemd-252-79.el9_9.4.src.rpm
   - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/os/Packages/u/userspace-rcu-0.12.1-6.el9.x86_64.rpm
     repoid: rhel-9-for-x86_64-baseos-rpms
     size: 116929
@@ -1454,12 +1454,12 @@ arches:
     checksum: sha256:c63c0cf1ee618af84714683b0a212a5f3cd3127a95c0f8b697ebaea7a68cb447
     name: pam
     evr: 1.5.1-29.el9
-  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.1.src.rpm
+  - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
     repoid: rhel-9-for-x86_64-baseos-source-rpms
-    size: 45069139
-    checksum: sha256:769a78a55d84d5c044904039375ff8936319ce6b4fede9e54d29f4920fe6c33b
+    size: 45084339
+    checksum: sha256:c28e09282986fdaaa63aeea33bf9ba21c57ed09c0361a7a048dac4085d074263
     name: systemd
-    evr: 252-79.el9_9.1
+    evr: 252-79.el9_9.4
   - url: https://cdn.redhat.com/content/dist/rhel9/9/x86_64/baseos/source/SRPMS/Packages/u/userspace-rcu-0.12.1-6.el9.src.rpm
     repoid: rhel-9-for-x86_64-baseos-source-rpms
     size: 542890
