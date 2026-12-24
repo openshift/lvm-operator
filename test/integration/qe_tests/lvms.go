@@ -465,7 +465,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		// Defer: Delete new LVMCluster safely (runs before LV cleanup)
 		defer func() {
 			logf("Cleaning up test LVMCluster %s...\n", newLVMClusterName)
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, volumeGroup)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 
 		g.By("#. Wait for new LVMCluster to be Ready")
@@ -508,7 +508,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		deleteSpecifiedResource("pvc", "test-pvc-71012", testNamespace)
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, volumeGroup)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("#. Create original LVMCluster resource")
 		err = createLVMClusterFromJSON(originLVMJSON)
@@ -576,7 +576,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 
 		// Defer 2: Delete new LVMCluster safely (registered AFTER creation)
 		defer func() {
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 
 		g.By("#. Wait for new LVMCluster to be Ready")
@@ -599,7 +599,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		o.Expect(annotation2).To(o.ContainSubstring(expectedSubstring))
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("#. Create original LVMCluster resource")
 		err = createLVMClusterFromJSON(originLVMJSON)
@@ -670,7 +670,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 
 		// Defer 2: Delete first LVMCluster safely (registered AFTER creation)
 		defer func() {
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 
 		g.By("#. Wait for LVMCluster to be Ready")
@@ -734,7 +734,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 
 		// Defer 3: Delete recovered LVMCluster safely (registered AFTER creation)
 		defer func() {
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 
 		g.By("#. Wait for recovered LVMCluster to be Ready")
@@ -791,7 +791,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		deleteSpecifiedResource("pvc", "test-pvc-71378-1", testNamespace)
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("#. Create original LVMCluster resource")
 		err = createLVMClusterFromJSON(originLVMJSON)
@@ -857,7 +857,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 
 		// Defer 2: Delete new LVMCluster safely (registered AFTER creation)
 		defer func() {
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 
 		err = patchMetadataSizeCalculationPolicyToStatic(newLVMClusterName, lvmsNamespace, metadataSize)
@@ -921,7 +921,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		deleteSpecifiedResource("pvc", "test-pvc-77069", testNamespace)
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("#. Create original LVMCluster resource")
 		err = createLVMClusterFromJSON(originLVMJSON)
@@ -1267,7 +1267,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 
 		defer func() {
 			g.By("Cleaning up test LVMCluster")
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 
 		g.By("Wait for new LVMCluster to be Ready")
@@ -1329,7 +1329,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		deleteSpecifiedResource("pvc", "test-pvc-67001", testNamespace)
 
 		g.By("Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("#. Create original LVMCluster resource")
 		err = createLVMClusterFromJSON(originLVMJSON)
@@ -1401,7 +1401,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		optionalPaths := []string{"/dev/" + optionalDisk, "/dev/invalid-path"}
 		defer func() {
 			g.By("Cleaning up test LVMCluster")
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 		err = createLVMClusterWithOnlyOptionalPaths(newLVMClusterName, lvmsNamespace, deviceClassName, optionalPaths)
 		o.Expect(err).NotTo(o.HaveOccurred())
@@ -1471,7 +1471,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		deleteSpecifiedResource("pvc", "test-pvc-67002", testNamespace)
 
 		g.By("Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 	})
 
@@ -1493,7 +1493,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 
 		defer func() {
 			g.By("Cleaning up test LVMCluster")
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 			deadline := time.Now().Add(2 * time.Minute)
 			for time.Now().Before(deadline) {
@@ -1541,7 +1541,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		}, 120*time.Second, 5*time.Second).Should(o.ContainSubstring(errMsg))
 
 		g.By("Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 	})
 
@@ -1573,7 +1573,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		optionalPaths := []string{duplicatePath}
 
 		// Cleanup test LVMCluster in case webhook fails to reject (matches upstream pattern)
-		defer deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		defer deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("Attempt to create LVMCluster with duplicate paths - expect error")
 		err = createLVMClusterWithPathsAndOptionalPaths(newLVMClusterName, lvmsNamespace, deviceClassName, paths, optionalPaths)
@@ -2005,7 +2005,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		// Defer to delete new LVMCluster (registered after creation, runs before RAID removal)
 		defer func() {
 			g.By("Deleting test LVMCluster")
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 			// Wait for LVMCluster deletion
 			deadline := time.Now().Add(2 * time.Minute)
 			for time.Now().Before(deadline) {
@@ -2061,7 +2061,7 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 		deleteSpecifiedResource("pvc", pvcName, testNamespace)
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 	})
 
 	g.It("Author:rdeore-LEVEL0-Critical-73162-[OTP][LVMS] Check LVMCluster works with the devices configured for both thin and thick provisioning [Disruptive]", g.Label("SNO", "MNO", "Serial"), func() {
@@ -3998,7 +3998,7 @@ spec:
 		diskPath := "/dev/" + diskName
 
 		defer func() {
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 			deadline := time.Now().Add(2 * time.Minute)
 			for time.Now().Before(deadline) {
@@ -4113,7 +4113,7 @@ spec:
 		o.Expect(err).NotTo(o.HaveOccurred())
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		o.Expect(err).NotTo(o.HaveOccurred())
 
 		g.By("#. Restore original LVMCluster resource")
@@ -4184,7 +4184,7 @@ spec:
 		err = createLVMClusterWithPaths(newLVMClusterName, lvmsNamespace, deviceClassName, diskPath)
 		o.Expect(err).NotTo(o.HaveOccurred())
 		defer func() {
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 		err = waitForLVMClusterReady(newLVMClusterName, lvmsNamespace, LVMClusterReadyTimeout)
 		o.Expect(err).NotTo(o.HaveOccurred())
@@ -4325,7 +4325,7 @@ spec:
 		time.Sleep(10 * time.Second)
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		o.Expect(err).NotTo(o.HaveOccurred())
 
 		g.By("#. Restore original LVMCluster resource")
@@ -4407,7 +4407,7 @@ spec:
 		o.Expect(err).NotTo(o.HaveOccurred())
 		defer func() {
 			logf("Cleanup: Deleting test LVMCluster %s...\n", lvmCluster.name)
-			deleteLVMClusterSafely(lvmCluster.name, lvmsNamespace, volumeGroup1)
+			deleteLVMClusterSafely(lvmCluster.name, lvmsNamespace)
 		}()
 		g.By("#. Wait for LVMCluster to be Ready")
 		err = lvmCluster.waitReady(LVMClusterReadyTimeout)
@@ -4560,7 +4560,7 @@ spec:
 		}
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(lvmCluster.name, lvmsNamespace, volumeGroup1)
+		deleteLVMClusterSafely(lvmCluster.name, lvmsNamespace)
 		o.Expect(err).NotTo(o.HaveOccurred())
 
 		g.By("#. Create original LVMCluster resource")
@@ -4639,7 +4639,7 @@ spec:
 		o.Expect(err).NotTo(o.HaveOccurred())
 		defer func() {
 			logf("Cleanup: Deleting test LVMCluster %s...\n", lvmCluster.name)
-			deleteLVMClusterSafely(lvmCluster.name, lvmsNamespace, volumeGroup1)
+			deleteLVMClusterSafely(lvmCluster.name, lvmsNamespace)
 		}()
 		g.By("#. Wait for LVMCluster to be Ready")
 		err = lvmCluster.waitReady(LVMClusterReadyTimeout)
@@ -4788,7 +4788,7 @@ spec:
 		time.Sleep(10 * time.Second)
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(lvmCluster.name, lvmsNamespace, volumeGroup1)
+		deleteLVMClusterSafely(lvmCluster.name, lvmsNamespace)
 		o.Expect(err).NotTo(o.HaveOccurred())
 
 		g.By("#. Create original LVMCluster resource")
@@ -5065,7 +5065,7 @@ spec:
 		newLVMClusterName := "lvmcluster-88797"
 		defer func() {
 			// Delete the test LVMCluster if it exists
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, volumeGroup)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 			exists, _ := resourceExists("lvmcluster", originLVMClusterName, lvmsNamespace)
 			if !exists {
@@ -5206,7 +5206,7 @@ spec:
 		logf("Orphaned PV %s deleted successfully\n", pvName)
 
 		g.By("#15. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, volumeGroup)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("#16. Create original LVMCluster resource")
 		// Delete the StorageClass so operator can recreate with original settings
@@ -5377,7 +5377,7 @@ spec:
 
 		defer func() {
 			logf("Cleaning up test LVMCluster %s...\n", newLVMClusterName)
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 
 		g.By("#. Wait for LVMCluster to become Ready")
@@ -5583,7 +5583,7 @@ spec:
 		deleteSpecifiedResource("pvc", pvcName, testNamespace)
 
 		g.By("#. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("#. Create original LVMCluster resource")
 		err = createLVMClusterFromJSON(originLVMJSON)
@@ -5844,7 +5844,7 @@ spec:
 		err = createLVMClusterFromJSON(lvmClusterManifest)
 		o.Expect(err).NotTo(o.HaveOccurred())
 		defer func() {
-			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+			deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 		}()
 
 		g.By("#5. Wait for LVMCluster to be ready")
@@ -5868,7 +5868,7 @@ spec:
 		o.Expect(excludedReasons).To(o.ContainElement(o.Not(o.BeEmpty())), "Excluded devices should have non-empty reason strings")
 
 		g.By("#9. Delete LVMCluster for next test phase")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("#10. Verify VG is removed from disk after LVMCluster deletion")
 		o.Eventually(func() bool {
@@ -5953,7 +5953,7 @@ spec:
 		}, 30*time.Second, 5*time.Second).Should(o.Equal(deviceCountAfterDynamic), "All existing devices should be preserved")
 
 		g.By("#23. Delete newly created LVMCluster resource")
-		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace, deviceClassName)
+		deleteLVMClusterSafely(newLVMClusterName, lvmsNamespace)
 
 		g.By("#24. Restore original LVMCluster resource")
 		err = createLVMClusterFromJSON(originLVMJSON)
