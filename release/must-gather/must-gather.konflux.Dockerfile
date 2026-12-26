@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi8/ubi-minimal@sha256:64314574ef27a82547752fb0a2a3512658eb4ead9a7367368b2be4432f771097
+FROM registry.redhat.io/ubi8/ubi-minimal@sha256:3adf3f3aa98223b24cb6ace8095c592d8dd1c6fccb3032727935c8528317df4d
 
 ARG MAINTAINER
 ARG OPERATOR_VERSION
