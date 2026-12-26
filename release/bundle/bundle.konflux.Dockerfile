@@ -11,7 +11,7 @@ ARG IMG=registry.redhat.io/lvms4/lvms-rhel8-operator@sha256:6d7db3d0cbc8b88a3935
 
 ARG LVM_MUST_GATHER=registry.redhat.io/lvms4/lvms-must-gather-rhel8@sha256:9c364ac9c0bb3eb82c4d1873699e802b7fc093993f7a754a45b46a2406bab7b9
 
-ARG TOPOLVM_CSI_IMAGE=registry.redhat.io/lvms4/topolvm-rhel8@sha256:c1892f0ac03c122e20dfc546294aae67b05adf386d768d82c2df7e1a9176d5bc
+ARG TOPOLVM_CSI_IMAGE=registry.redhat.io/lvms4/topolvm-rhel8@sha256:9be91c2797c544d9f0ebc293e928566fb9633e49d19d2678695e1b788c3e01af
 
 ARG CSI_REGISTRAR_IMAGE=registry.redhat.io/openshift4/ose-csi-node-driver-registrar@sha256:ab467503a868169551107021e8555d437ec12f9bd394ac46ca8e2dbb378f7bd6
 
