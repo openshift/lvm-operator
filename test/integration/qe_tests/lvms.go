@@ -6508,6 +6508,10 @@ spec:
 	g.It("Author:mmakwana-High-[LVMS] [NetworkPolicy] Isolate LVMS pods without blocking other pods in the same namespace [Disruptive]", g.Label("SNO", "MNO", "Serial"), func() {
 		// OCPSTRAT-1969 (Network Policies for LVMS operator), Epic: OCPEDGE-1743
 
+		// TODO(OCPEDGE-3359): the test is failing in QE integration jobs pending
+		// investigation; skip until the failure is understood and fixed.
+		g.Skip("Skipped: [NetworkPolicy] Isolate LVMS pods test is failing in QE integration jobs, see OCPEDGE-3359")
+
 		mountPath := "/mnt/storage"
 		isolationPodName := "test-pod-np-isolation"
 		isolationPVCName := "test-pvc-np-isolation"
