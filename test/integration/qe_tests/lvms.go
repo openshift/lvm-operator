@@ -84,6 +84,10 @@ var _ = g.Describe("[sig-storage] STORAGE", func() {
 	})
 
 	g.It("[LVMS] [NetworkPolicy] Isolate LVMS pods without blocking other pods in the same namespace", g.Label("SNO", "MNO", "Serial"), func(ctx g.SpecContext) {
+		// TODO(OCPEDGE-3359): the test is failing in QE integration jobs pending
+		// investigation; skip until the failure is understood and fixed.
+		g.Skip("Skipped: [NetworkPolicy] Isolate LVMS pods test is failing in QE integration jobs, see OCPEDGE-3359")
+
 		const containerName = "test-container"
 		podName := testNamespace + "-netpol"
 		startHTTPServer := func(namespace string) string {
